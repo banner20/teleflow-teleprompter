@@ -80,7 +80,6 @@ const prompterViewport = document.getElementById('prompter-viewport');
 const prompterScrollContainer = document.getElementById('prompter-scroll-container');
 const prompterTextEl = document.getElementById('prompter-text');
 const eyelineIndicator = document.getElementById('eyeline-indicator');
-const tapOverlay = document.getElementById('tap-overlay');
 const prompterHud = document.getElementById('prompter-hud');
 
 // HUD Control Elements
@@ -692,8 +691,8 @@ function setupEventListeners() {
         toggleFullscreen();
     });
     
-    // Overlay Tap = Play/Pause
-    tapOverlay.addEventListener('click', () => {
+    // Viewport Click/Tap = Play/Pause
+    prompterViewport.addEventListener('click', () => {
         togglePlayPause();
     });
     
@@ -844,12 +843,12 @@ function setupEventListeners() {
     let touchStartY = 0;
     let touchStartX = 0;
     
-    tapOverlay.addEventListener('touchstart', (e) => {
+    prompterViewport.addEventListener('touchstart', (e) => {
         touchStartY = e.touches[0].clientY;
         touchStartX = e.touches[0].clientX;
     }, { passive: true });
     
-    tapOverlay.addEventListener('touchend', (e) => {
+    prompterViewport.addEventListener('touchend', (e) => {
         const touchEndY = e.changedTouches[0].clientY;
         const touchEndX = e.changedTouches[0].clientX;
         
