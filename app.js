@@ -81,6 +81,7 @@ const prompterScrollContainer = document.getElementById('prompter-scroll-contain
 const prompterTextEl = document.getElementById('prompter-text');
 const eyelineIndicator = document.getElementById('eyeline-indicator');
 const prompterHud = document.getElementById('prompter-hud');
+const btnFloatingExit = document.getElementById('btn-floating-exit');
 
 // HUD Control Elements
 const btnHudExit = document.getElementById('btn-hud-exit');
@@ -610,6 +611,7 @@ function updateHudUi() {
 function showHud() {
     prompterHud.classList.remove('hidden');
     prompterHud.classList.add('active');
+    btnFloatingExit.classList.remove('hidden');
     
     // Keep it open if paused. Otherwise reset hide timer.
     if (state.isPlaying) {
@@ -621,6 +623,7 @@ function hideHud() {
     if (state.isPlaying) {
         prompterHud.classList.remove('active');
         prompterHud.classList.add('hidden');
+        btnFloatingExit.classList.add('hidden');
     }
 }
 
@@ -675,6 +678,7 @@ function setupEventListeners() {
     // HUD & Prompter View Events
     // --------------------------------------------------
     btnHudExit.addEventListener('click', exitPrompter);
+    btnFloatingExit.addEventListener('click', exitPrompter);
     
     btnHudPlay.addEventListener('click', (e) => {
         e.stopPropagation(); // Stop trigger overlay tap

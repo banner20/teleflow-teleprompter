@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Georgia&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Georgia&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -124,6 +124,11 @@
             </div>
 
             <!-- We removed the tap-overlay to allow native manual touch scrolling -->
+            
+            <!-- Tiny floating close UI button -->
+            <button id="btn-floating-exit" class="btn-floating-exit" title="Exit Prompting (Esc)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
 
             <!-- Interactive HUD overlay (fades out during scrolling) -->
             <div id="prompter-hud" class="hud-container active">
@@ -206,8 +211,12 @@
                                 <select id="font-family-select" class="hud-select">
                                     <option value="Outfit">Outfit</option>
                                     <option value="Inter" selected>Inter</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Playfair Display">Playfair Display</option>
+                                    <option value="Lora">Lora</option>
                                     <option value="Georgia">Georgia</option>
                                     <option value="Courier Prime">Courier</option>
+                                    <option value="Roboto Mono">Roboto Mono</option>
                                 </select>
                             </div>
                             <div class="sub-item">

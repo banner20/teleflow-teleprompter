@@ -616,6 +616,46 @@ input[type="range"]::-webkit-slider-thumb:hover {
     border-left: 20px solid var(--accent-blue);
 }
 
+/* Floating Close Button */
+.btn-floating-exit {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(15, 15, 20, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 120;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s, color 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    opacity: 1;
+}
+
+.btn-floating-exit:hover {
+    background: var(--color-danger);
+    color: white;
+    border-color: var(--color-danger);
+    transform: scale(1.08);
+}
+
+.btn-floating-exit:active {
+    transform: scale(0.95);
+}
+
+.btn-floating-exit.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8) translateY(-10px);
+}
+
 /* ==========================================================================
    HUD INTERACTIVE OVERLAY
    ========================================================================== */
