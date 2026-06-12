@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Teleflow | Premium Teleprompter</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Georgia&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- ========================================== -->
+        <!-- DASHBOARD & EDITOR MODE                   -->
+        <!-- ========================================== -->
+        <main id="dashboard" class="screen active">
+            <!-- Sidebar for Script Management -->
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#logo-grad)" stroke="url(#logo-grad)" stroke-width="2" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="logo-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#3b82f6"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1>Teleflow</h1>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button id="btn-new-script" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        New Script
+                    </button>
+                    <label id="btn-import-script" class="btn btn-secondary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Import TXT
+                        <input type="file" id="file-import" accept=".txt" style="display: none;">
+                    </label>
+                </div>
+
+                <div class="scripts-list-container">
+                    <h3>Your Scripts</h3>
+                    <ul id="scripts-list">
+                        <!-- Dynamically populated -->
+                    </ul>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <p>Designed for iPad & Web</p>
+                </div>
+            </aside>
+
+            <!-- Main Editor Area -->
+            <section class="editor-section">
+                <div class="editor-header">
+                    <div class="title-input-wrapper">
+                        <input type="text" id="script-title" placeholder="Untitled Script" class="title-input">
+                    </div>
+                    <div class="editor-actions">
+                        <button id="btn-delete-script" class="btn btn-danger-icon" title="Delete Script">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        </button>
+                        <button id="btn-launch" class="btn btn-accent btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Start Prompting
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-body">
+                    <textarea id="script-content" placeholder="Paste or type your script here..."></textarea>
+                </div>
+
+                <div class="editor-footer">
+                    <div class="stat-badge">
+                        <span class="label">Words</span>
+                        <span id="stat-words" class="value">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="label">Characters</span>
+                        <span id="stat-chars" class="value">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="label">Est. Time</span>
+                        <span id="stat-duration" class="value">0m 0s</span>
+                    </div>
+                    <div class="wpm-setting">
+                        <label for="wpm-slider">Reading WPM: <span id="wpm-display">150</span></label>
+                        <input type="range" id="wpm-slider" min="80" max="300" step="5" value="150">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- PROMPTER VIEW MODE                         -->
+        <!-- ========================================== -->
+        <div id="prompter" class="screen">
+            <!-- Fullscreen Scroller Container -->
+            <div id="prompter-viewport">
+                <!-- Eye-Line Indicator Overlay -->
+                <div id="eyeline-indicator" class="eyeline-indicator hide">
+                    <div class="arrow arrow-left"></div>
+                    <div class="eyeline-line"></div>
+                    <div class="arrow arrow-right"></div>
+                </div>
+
+                <div id="prompter-scroll-container">
+                    <div id="prompter-padding-top"></div>
+                    <div id="prompter-text" class="prompter-text">
+                        <!-- Dynamic script content will be loaded here -->
+                    </div>
+                    <div id="prompter-padding-bottom"></div>
+                </div>
+            </div>
+
+            <!-- Big invisible tap overlay for play/pause on iPad -->
+            <div id="tap-overlay"></div>
+
+            <!-- Interactive HUD overlay (fades out during scrolling) -->
+            <div id="prompter-hud" class="hud-container active">
+                <div class="hud-row top-bar">
+                    <button id="btn-hud-exit" class="btn-hud btn-hud-danger" title="Exit (Esc)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        Exit
+                    </button>
+                    
+                    <div class="hud-status">
+                        <span id="hud-script-title" class="hud-title">Script Title</span>
+                        <span id="hud-progress" class="hud-badge">0%</span>
+                        <span id="hud-timer" class="hud-badge">00:00</span>
+                    </div>
+
+                    <button id="btn-hud-fullscreen" class="btn-hud" title="Toggle Fullscreen">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Main settings toolbar (Glassmorphic panel) -->
+                <div class="hud-row controls-panel">
+                    <!-- Column 1: Playback Controls -->
+                    <div class="control-group playback-group">
+                        <button id="btn-hud-rewind" class="btn-control" title="Rewind to Top">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 19 2 12 11 5 11 19"></polygon><polygon points="22 19 13 12 22 5 22 19"></polygon></svg>
+                        </button>
+                        <button id="btn-hud-play" class="btn-control play-btn" title="Play/Pause (Space)">
+                            <!-- Play icon -->
+                            <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            <!-- Pause icon (hidden by default) -->
+                            <svg class="icon-pause hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                        </button>
+                        <div class="speed-control">
+                            <span class="control-label">Speed</span>
+                            <div class="slider-wrapper">
+                                <button id="btn-speed-down" class="btn-mini">-</button>
+                                <input type="range" id="speed-slider" min="1" max="25" step="0.5" value="5">
+                                <button id="btn-speed-up" class="btn-mini">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Text Styling -->
+                    <div class="control-group style-group">
+                        <div class="control-item">
+                            <span class="control-label">Text Size</span>
+                            <div class="slider-wrapper">
+                                <input type="range" id="size-slider" min="20" max="130" value="60">
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-label">Margins</span>
+                            <div class="toggle-group" id="margin-selector">
+                                <button data-margin="narrow" class="btn-toggle-option" title="Narrow Text Width">Narrow</button>
+                                <button data-margin="medium" class="btn-toggle-option active" title="Medium Text Width">Medium</button>
+                                <button data-margin="wide" class="btn-toggle-option" title="Wide Text Width">Wide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Display Options -->
+                    <div class="control-group display-group">
+                        <!-- Mirror Options -->
+                        <div class="control-item">
+                            <span class="control-label">Flip Text</span>
+                            <div class="mirror-toggles">
+                                <button id="btn-flip-h" class="btn-toggle-hud" title="Horizontal Flip (Mirror)">
+                                    <span>⇄ Horizontal</span>
+                                </button>
+                                <button id="btn-flip-v" class="btn-toggle-hud" title="Vertical Flip">
+                                    <span>⇅ Vertical</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Font Family & Eyeline -->
+                        <div class="control-item-row">
+                            <div class="sub-item">
+                                <span class="control-label">Font</span>
+                                <select id="font-family-select" class="hud-select">
+                                    <option value="Outfit">Outfit</option>
+                                    <option value="Inter" selected>Inter</option>
+                                    <option value="Georgia">Georgia</option>
+                                    <option value="Courier Prime">Courier</option>
+                                </select>
+                            </div>
+                            <div class="sub-item">
+                                <span class="control-label">Guide</span>
+                                <button id="btn-toggle-eyeline" class="btn-toggle-hud" title="Toggle Eye-Line Indicator">
+                                    <span>Eye Indicator</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 4: Color Themes -->
+                    <div class="control-group theme-group">
+                        <span class="control-label">Contrast Theme</span>
+                        <div class="theme-presets">
+                            <button class="theme-btn theme-dark active" data-theme="dark" title="Dark: White on Black">
+                                <span>Aa</span>
+                            </button>
+                            <button class="theme-btn theme-light" data-theme="light" title="Light: Black on White">
+                                <span>Aa</span>
+                            </button>
+                            <button class="theme-btn theme-yellow" data-theme="yellow" title="High Contrast: Yellow on Black">
+                                <span>Aa</span>
+                            </button>
+                            <button class="theme-btn theme-green" data-theme="green" title="Chroma Key: White on Green">
+                                <span>Aa</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
